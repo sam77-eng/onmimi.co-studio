@@ -6,7 +6,7 @@ export const STUDIO_CONFIG = {
   brandName: 'OnMimi.Co',
   tagline: 'Creative Technology & Growth Studio',
   // Update to your exact live Vercel URL or custom domain once deployed
-  siteUrl: 'https://onmimi-co-studio.vercel.app',
+  siteUrl: 'https://onmimi-co-studio-wba6.vercel.app',
   // Set to a real endpoint URL (e.g. Formspree, Web3Forms, or custom API) when ready
   contactFormEndpoint: null,
   businessEmail: 'onmimi.costudio@gmail.com',

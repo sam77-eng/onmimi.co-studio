@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://onmimi-co-studio.vercel.app/sitemap.xml
+Sitemap: https://onmimi-co-studio-wba6.vercel.app/sitemap.xml
