@@ -13,6 +13,8 @@ function FounderPortrait({ founder }) {
         <img
           src={founder.photoSrc}
           alt={founder.photoAlt}
+          width={800}
+          height={880}
           loading="lazy"
           decoding="async"
           className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
@@ -203,8 +205,33 @@ export default function AboutSection({ onSocialPlaceholderClick }) {
                     href={founder.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#173E2D] px-4 py-2 text-xs font-semibold text-[#F5EBD5] transition-colors hover:bg-[#1E4F39]"
+                    aria-label={`Connect with ${founder.name} on Instagram (${founder.instagramHandle}, opens in a new tab)`}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#173E2D] px-4 py-2 text-xs font-semibold text-[#F5EBD5] transition-colors hover:bg-[#1E4F39] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173E2D]"
                   >
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="h-3.5 w-3.5 shrink-0"
+                    >
+                      <rect
+                        x="2.75"
+                        y="2.75"
+                        width="18.5"
+                        height="18.5"
+                        rx="5.5"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                      />
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="4.25"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                      />
+                      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+                    </svg>
                     <span>Instagram · {founder.instagramHandle}</span>
                   </a>
                 ) : (

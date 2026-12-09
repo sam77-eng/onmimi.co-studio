@@ -1,18 +1,17 @@
 /**
- * Central configurable settings for OnMimi.Co business contact,
- * form submission endpoint, and verified social profiles.
- * Populate these values when ready for live production launch.
+ * Central configurable settings for OnMimi.Co / Onmini.Co business contact,
+ * form submission endpoint, production URL, and verified social profiles.
  */
 export const STUDIO_CONFIG = {
   brandName: 'OnMimi.Co',
   tagline: 'Creative Technology & Growth Studio',
+  // Update to your exact live Vercel URL or custom domain once deployed
+  siteUrl: 'https://onmimi-co-studio.vercel.app',
   // Set to a real endpoint URL (e.g. Formspree, Web3Forms, or custom API) when ready
   contactFormEndpoint: null,
-  // Set to the official OnMimi.Co business email once provided
-  businessEmail: null,
-  // Set verified Instagram URLs / handles once provided by Sam & Vamshi
+  businessEmail: 'onmimi.costudio@gmail.com',
   social: {
-    studioInstagramUrl: null,
-    studioInstagramHandle: null,
+    studioInstagramUrl: 'https://www.instagram.com/onmini.co/',
+    studioInstagramHandle: '@onmini.co',
   },
 };

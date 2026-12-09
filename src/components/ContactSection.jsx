@@ -278,39 +278,71 @@ export default function ContactSection() {
             <div className="rounded-[1.75rem] bg-[#FAF4E6] border border-[#173E2D]/12 p-6 sm:p-7 shadow-[0_18px_44px_-22px_rgba(23,62,45,0.14)] space-y-5">
               <div>
                 <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#52574A]">
-                  Studio Email
+                  Direct Business Email
                 </p>
-                {STUDIO_CONFIG.businessEmail ? (
-                  <a
-                    href={`mailto:${STUDIO_CONFIG.businessEmail}`}
-                    className="mt-1 inline-block text-base font-semibold text-[#173E2D] underline decoration-[#D98B5F] underline-offset-4 hover:text-[#1E4F39]"
-                  >
-                    {STUDIO_CONFIG.businessEmail}
-                  </a>
-                ) : (
-                  <p className="mt-1 text-sm font-medium text-[#252820]/75">
-                    Official studio email — pending confirmation
-                  </p>
-                )}
+                <a
+                  href={`mailto:${STUDIO_CONFIG.businessEmail}`}
+                  aria-label={`Email OnMimi.Co at ${STUDIO_CONFIG.businessEmail}`}
+                  className="mt-1.5 inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#173E2D] underline decoration-[#D98B5F] underline-offset-4 transition-colors hover:text-[#1E4F39] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#173E2D] break-all"
+                >
+                  <span>{STUDIO_CONFIG.businessEmail}</span>
+                </a>
               </div>
 
               <div className="h-px w-full bg-[#173E2D]/10" />
 
               <div>
                 <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#52574A]">
-                  Founders
+                  Instagram
                 </p>
-                <p className="mt-1 text-sm font-semibold text-[#173E2D]">
-                  Bhukya Sam &amp; Jurru Vamshi
-                </p>
+                <a
+                  href={STUDIO_CONFIG.social.studioInstagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Onmini.Co on Instagram (opens in a new tab)"
+                  className="mt-1.5 inline-flex items-center gap-2.5 text-sm sm:text-base font-semibold text-[#173E2D] transition-colors hover:text-[#D98B5F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#173E2D]"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className="h-4.5 w-4.5 shrink-0"
+                  >
+                    <rect
+                      x="2.75"
+                      y="2.75"
+                      width="18.5"
+                      height="18.5"
+                      rx="5.5"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                    />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="4.25"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                    />
+                    <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+                  </svg>
+                  <span>{STUDIO_CONFIG.social.studioInstagramHandle}</span>
+                </a>
               </div>
 
               <div className="h-px w-full bg-[#173E2D]/10" />
 
-              <p className="font-display-serif italic text-lg font-semibold text-[#173E2D]">
-                &ldquo;Different minds. One creative universe. Infinite
-                possibilities.&rdquo;
-              </p>
+              <div>
+                <p className="text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-[#52574A]">
+                  Founders &amp; Next Step
+                </p>
+                <p className="mt-1 text-sm font-semibold text-[#173E2D]">
+                  Bhukya Sam &amp; Jurru Vamshi
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#52574A]">
+                  Share your goals via the form or email us directly — we review every inquiry personally and reply with clear next steps.
+                </p>
+              </div>
             </div>
           </div>
 
@@ -522,7 +554,7 @@ export default function ContactSection() {
                 >
                   <span>
                     {status.type === 'loading'
-                      ? 'Sending...'
+                      ? 'Preparing...'
                       : 'Start a Conversation'}
                   </span>
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#F5EBD5]/15 text-[#E9B95E] transition-transform duration-300 group-hover:translate-x-1">
@@ -538,9 +570,12 @@ export default function ContactSection() {
                   </span>
                 </button>
 
-                <span className="text-xs text-[#52574A]">
-                  Configurable delivery · Ready for live endpoint
-                </span>
+                <a
+                  href={`mailto:${STUDIO_CONFIG.businessEmail}?subject=Project%20Inquiry%20%E2%80%94%20OnMimi.Co`}
+                  className="inline-flex items-center justify-center rounded-full px-4 py-2 text-xs font-semibold text-[#173E2D] ring-1 ring-[#173E2D]/20 transition-colors hover:bg-[#D9DFC9]/65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#173E2D]"
+                >
+                  Or email {STUDIO_CONFIG.businessEmail}
+                </a>
               </div>
             </form>
           </motion.div>

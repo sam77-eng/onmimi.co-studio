@@ -232,16 +232,20 @@ export default function ServicesSection({ onExploreService }) {
       </div>
 
       {/* =================================================================== */}
-      {/* DESKTOP STACKED PINNED CARD DECK (>=1024px)                         */}
+      {/* SINGLE RESPONSIVE CARD DECK (Pinned on >=1024px, Natural on <1024px)*/}
       {/* =================================================================== */}
-      {!prefersReduced && (
-        <div
-          ref={pinStageRef}
-          className="hidden lg:flex relative min-h-[100svh] w-full flex-col justify-center overflow-hidden pt-20 pb-5"
-        >
-          <div className="mx-auto w-full max-w-6xl xl:max-w-7xl px-6 lg:px-10">
-            {/* Interactive Chapter Progress Bar */}
-            <div className="mb-9 flex items-center justify-between gap-4">
+      <div
+        ref={pinStageRef}
+        className={`relative w-full ${
+          prefersReduced
+            ? 'py-4'
+            : 'lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:overflow-hidden lg:pt-20 lg:pb-5'
+        }`}
+      >
+        <div className="mx-auto w-full max-w-3xl lg:max-w-6xl xl:max-w-7xl px-4 sm:px-6 lg:px-10">
+          {/* Interactive Chapter Progress Bar (Desktop Pinned Mode) */}
+          {!prefersReduced && (
+            <div className="hidden lg:flex mb-9 items-center justify-between gap-4">
               <div className="flex items-center gap-2">
                 {SERVICES_DATA.map((service, idx) => {
                   const isActive = activeIndex === idx;
@@ -269,47 +273,39 @@ export default function ServicesSection({ onExploreService }) {
                 Chapter {SERVICES_DATA[activeIndex]?.number} / 05
               </div>
             </div>
+          )}
 
-            {/* Card Stack Viewport Container */}
-            <div className="relative h-[515px] xl:h-[565px] w-full">
-              {SERVICES_DATA.map((service, idx) => (
-                <div
-                  key={service.id}
-                  ref={(el) => {
-                    cardRefs.current[idx] = el;
-                  }}
-                  style={{
-                    zIndex: (idx + 1) * 10,
-                  }}
-                  className="absolute inset-0 will-change-transform"
-                >
-                  <ServiceCard
-                    service={service}
-                    onExploreService={onExploreService}
-                  />
-                </div>
-              ))}
-            </div>
+          {/* Card Stack Viewport Container: Vertical Flow on Mobile/Tablet, Stacked Deck on Desktop */}
+          <div
+            className={`relative w-full ${
+              prefersReduced
+                ? 'flex flex-col gap-6 sm:gap-8'
+                : 'flex flex-col gap-6 sm:gap-8 lg:block lg:h-[515px] xl:h-[565px]'
+            }`}
+          >
+            {SERVICES_DATA.map((service, idx) => (
+              <div
+                key={service.id}
+                ref={(el) => {
+                  cardRefs.current[idx] = el;
+                }}
+                style={{
+                  zIndex: (idx + 1) * 10,
+                }}
+                className={
+                  prefersReduced
+                    ? 'relative w-full'
+                    : 'relative w-full lg:absolute lg:inset-0 lg:will-change-transform'
+                }
+              >
+                <ServiceCard
+                  service={service}
+                  onExploreService={onExploreService}
+                />
+              </div>
+            ))}
           </div>
         </div>
-      )}
-
-      {/* =================================================================== */}
-      {/* TABLET, MOBILE, OR REDUCED-MOTION STACKED CARDS                     */}
-      {/* =================================================================== */}
-      <div
-        className={`mx-auto flex max-w-3xl lg:max-w-6xl flex-col gap-6 px-4 sm:gap-8 sm:px-6 lg:px-10 ${
-          prefersReduced ? '' : 'lg:hidden'
-        }`}
-      >
-        {SERVICES_DATA.map((service) => (
-          <ServiceCard
-            key={service.id}
-            service={service}
-            onExploreService={onExploreService}
-            isMobile
-          />
-        ))}
       </div>
     </section>
   );

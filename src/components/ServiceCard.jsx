@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { SERVICE_ILLUSTRATIONS } from './illustrations/ServiceIllustrations';
 
 /**
@@ -6,14 +5,14 @@ import { SERVICE_ILLUSTRATIONS } from './illustrations/ServiceIllustrations';
  * Uses a solid warm paper background tint so stacked cards cleanly occlude
  * cards behind them during ScrollTrigger pinning.
  */
-export default function ServiceCard({ service, onExploreService, isMobile = false }) {
+export default function ServiceCard({ service, onExploreService }) {
   const Illustration = SERVICE_ILLUSTRATIONS[service.id];
 
-  const cardInner = (
+  return (
     <article
       aria-labelledby={`service-title-${service.id}`}
       style={{ backgroundColor: service.cardBg }}
-      className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[1.75rem] lg:rounded-[2.25rem] border border-[#173E2D]/14 p-6 sm:p-8 lg:p-8 xl:p-11 shadow-[0_26px_60px_-20px_rgba(23,62,45,0.16),0_4px_16px_-6px_rgba(37,40,32,0.06)]"
+      className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] lg:rounded-[2.25rem] border border-[#173E2D]/14 p-5 sm:p-8 lg:p-8 xl:p-11 shadow-[0_26px_60px_-20px_rgba(23,62,45,0.16),0_4px_16px_-6px_rgba(37,40,32,0.06)]"
     >
       {/* Subtle Paper Grain & Warm Corner Highlight Inside Card */}
       <div
@@ -116,27 +115,11 @@ export default function ServiceCard({ service, onExploreService, isMobile = fals
 
         {/* Right: Bespoke 3D Cartoon Illustration */}
         <div className="order-1 lg:order-2 lg:col-span-5 flex items-center justify-center">
-          <div className="w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[380px]">
+          <div className="w-full max-w-[205px] sm:max-w-[280px] lg:max-w-[380px]">
             {Illustration ? <Illustration /> : null}
           </div>
         </div>
       </div>
     </article>
   );
-
-  if (isMobile) {
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.14 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full"
-      >
-        {cardInner}
-      </motion.div>
-    );
-  }
-
-  return cardInner;
 }

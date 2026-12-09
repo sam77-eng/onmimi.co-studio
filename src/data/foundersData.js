@@ -28,8 +28,8 @@ export const FOUNDERS_DATA = [
     badgeBg: '#D9DFC9',
     photoSrc: samPortrait,
     photoAlt: 'Portrait of Bhukya Sam, Co-Founder of OnMimi.Co',
-    instagramHandle: null, // Populate once confirmed (e.g. '@handle')
-    instagramUrl: null,
+    instagramHandle: '@onmini.co',
+    instagramUrl: 'https://www.instagram.com/onmini.co/',
   },
   {
     id: 'jurru-vamshi',
@@ -53,8 +53,8 @@ export const FOUNDERS_DATA = [
     badgeBg: '#EED6C4',
     photoSrc: vamshiPortrait,
     photoAlt: 'Portrait of Jurru Vamshi, Co-Founder of OnMimi.Co',
-    instagramHandle: null, // Populate once confirmed (e.g. '@handle')
-    instagramUrl: null,
+    instagramHandle: '@onmini.co',
+    instagramUrl: 'https://www.instagram.com/onmini.co/',
   },
 ];
 

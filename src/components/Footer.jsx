@@ -109,40 +109,54 @@ export default function Footer() {
               <p className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-[#E9B95E]">
                 Business Inquiries
               </p>
-              {STUDIO_CONFIG.businessEmail ? (
-                <a
-                  href={`mailto:${STUDIO_CONFIG.businessEmail}`}
-                  className="mt-2 inline-block text-sm font-semibold text-[#F5EBD5] underline decoration-[#D98B5F] underline-offset-4 hover:text-[#E9B95E]"
-                >
-                  {STUDIO_CONFIG.businessEmail}
-                </a>
-              ) : (
-                <p className="mt-2 text-sm text-[#F5EBD5]/75">
-                  Official studio email — pending confirmation
-                </p>
-              )}
+              <a
+                href={`mailto:${STUDIO_CONFIG.businessEmail}`}
+                aria-label={`Email OnMimi.Co at ${STUDIO_CONFIG.businessEmail}`}
+                className="mt-2 inline-block text-sm font-semibold text-[#F5EBD5] underline decoration-[#D98B5F] underline-offset-4 transition-colors hover:text-[#E9B95E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9B95E] break-all"
+              >
+                {STUDIO_CONFIG.businessEmail}
+              </a>
             </div>
 
             <div>
               <p className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-[#E9B95E]">
                 Social
               </p>
-              {STUDIO_CONFIG.social.studioInstagramUrl ? (
-                <a
-                  href={STUDIO_CONFIG.social.studioInstagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-[#F5EBD5]/85 hover:text-[#E9B95E]"
+              <a
+                href={STUDIO_CONFIG.social.studioInstagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Onmini.Co on Instagram (opens in a new tab)"
+                className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-[#F5EBD5]/90 transition-colors hover:text-[#E9B95E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9B95E]"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="h-4 w-4 shrink-0"
                 >
-                  <span>
-                    Instagram · {STUDIO_CONFIG.social.studioInstagramHandle}
-                  </span>
-                </a>
-              ) : (
-                <p className="mt-2 text-sm text-[#F5EBD5]/75">
-                  Instagram — handles pending confirmation
-                </p>
-              )}
+                  <rect
+                    x="2.75"
+                    y="2.75"
+                    width="18.5"
+                    height="18.5"
+                    rx="5.5"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="4.25"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  />
+                  <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+                </svg>
+                <span>
+                  Instagram · {STUDIO_CONFIG.social.studioInstagramHandle}
+                </span>
+              </a>
             </div>
           </div>
         </div>

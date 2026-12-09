@@ -28,8 +28,8 @@ export default function WalkingMIllustration({ stageRef }) {
   const smoothX = useSpring(pointerX, { stiffness: 120, damping: 20 });
   const smoothY = useSpring(pointerY, { stiffness: 120, damping: 20 });
 
-  const stageRotateY = useTransform(smoothX, [-1, 1], [-6, 6]);
-  const stageRotateX = useTransform(smoothY, [-1, 1], [5, -5]);
+  const mascotShiftX = useTransform(smoothX, [-1, 1], [-8, 8]);
+  const mascotShiftY = useTransform(smoothY, [-1, 1], [-6, 6]);
   const orbShiftX = useTransform(smoothX, [-1, 1], [-14, 14]);
   const orbShiftY = useTransform(smoothY, [-1, 1], [-12, 12]);
   const chipShiftX = useTransform(smoothX, [-1, 1], [10, -10]);
@@ -255,20 +255,17 @@ export default function WalkingMIllustration({ stageRef }) {
       }}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      initial={{ opacity: 0, scale: 0.95, y: 18 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.95, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      style={{
-        perspective: 1100,
-      }}
+      initial={{ opacity: 1, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
       className="relative mx-auto flex w-full max-w-[275px] sm:max-w-[380px] lg:max-w-[520px] items-center justify-center select-none"
     >
       {/* Floating Studio Micro-Chips (Editorial Depth Inspired by Motion Reference) */}
       <motion.div
         style={{ x: chipShiftX, y: chipShiftY }}
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 1, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         className="pointer-events-none absolute -left-2 top-2 sm:left-3 sm:top-9 z-20"
       >
         <div className="animate-float-slow inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#FAF4E6] px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-semibold tracking-[-0.01em] text-[#173E2D] shadow-[0_10px_24px_-12px_rgba(23,62,45,0.14)] ring-1 ring-[#173E2D]/12">
@@ -279,9 +276,9 @@ export default function WalkingMIllustration({ stageRef }) {
 
       <motion.div
         style={{ x: orbShiftX, y: chipShiftY }}
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 1, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, delay: 0.94, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         className="pointer-events-none absolute bottom-4 -right-2 sm:bottom-14 sm:right-2 z-20"
       >
         <div className="animate-float-reverse inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#173E2D] px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-semibold tracking-[-0.01em] text-[#F5EBD5] shadow-[0_10px_24px_-12px_rgba(23,62,45,0.28)] ring-1 ring-[#F5EBD5]/15">
@@ -290,12 +287,11 @@ export default function WalkingMIllustration({ stageRef }) {
         </div>
       </motion.div>
 
-      {/* Main 3D Perspective Stage */}
+      {/* Main 2D Layered Parallax Stage (Avoids preserve-3d SVG culling on desktop) */}
       <motion.div
         style={{
-          rotateX: stageRotateX,
-          rotateY: stageRotateY,
-          transformStyle: 'preserve-3d',
+          x: mascotShiftX,
+          y: mascotShiftY,
         }}
         className="relative w-full"
       >
@@ -309,6 +305,8 @@ export default function WalkingMIllustration({ stageRef }) {
         {/* Custom 3D Clay Cartoon SVG Illustration */}
         <svg
           viewBox="0 0 540 500"
+          width="540"
+          height="500"
           role="img"
           aria-label="Playful 3D cartoon illustration of the OnMimi.Co walking M character striding forward in green and cream sneakers"
           className="relative z-10 h-auto w-full overflow-visible drop-shadow-[0_22px_36px_rgba(23,62,45,0.12)]"

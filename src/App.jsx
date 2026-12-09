@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ServicesSection from './components/ServicesSection';
@@ -35,7 +35,8 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#F5EBD5] text-[#252820]">
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#F5EBD5] text-[#252820]">
       <Navbar />
 
       <main>
@@ -99,6 +100,7 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

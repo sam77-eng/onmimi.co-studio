@@ -51,33 +51,24 @@ export default function Hero({ onExploreClick, onTalkClick }) {
         });
       }
 
-      // Smooth ScrollTrigger parallax as the user explores the scroll invitation
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.9,
-        },
-      });
+      // Subtle 2D ScrollTrigger parallax on desktop without sticky-transform conflicts
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 1024px)', () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.75,
+          },
+        });
 
-      tl.to(
-        copyColRef.current,
-        {
-          y: -26,
-          ease: 'none',
-        },
-        0
-      ).to(
-        visualColRef.current,
-        {
-          y: -18,
-          x: 16,
-          scale: 1.035,
-          ease: 'none',
-        },
-        0
-      );
+        tl.to(copyColRef.current, { y: -22, ease: 'none' }, 0).to(
+          visualColRef.current,
+          { y: -14, ease: 'none' },
+          0
+        );
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -101,7 +92,7 @@ export default function Hero({ onExploreClick, onTalkClick }) {
       id="hero"
       ref={sectionRef}
       aria-labelledby="hero-heading"
-      className="relative min-h-[100svh] lg:min-h-[118svh] w-full bg-[#F5EBD5]"
+      className="relative min-h-[100svh] w-full bg-[#F5EBD5] overflow-x-clip"
     >
       {/* Subtle Tactile Warm Paper Texture & Editorial Atmospheric Accents */}
       <div
@@ -116,8 +107,8 @@ export default function Hero({ onExploreClick, onTalkClick }) {
         <div className="absolute -left-24 bottom-24 h-[340px] w-[340px] rounded-full bg-[#E9B95E]/15 blur-3xl" />
       </div>
 
-      {/* Sticky 100svh Hero Frame on Desktop + Natural Flow on Mobile */}
-      <div className="lg:sticky lg:top-0 z-10 flex min-h-[100svh] flex-col justify-between pt-20 pb-5 sm:pt-24 sm:pb-7 lg:pt-24 lg:pb-8">
+      {/* Hero Viewport Frame */}
+      <div className="relative z-10 flex min-h-[100svh] flex-col justify-between pt-20 pb-5 sm:pt-24 sm:pb-7 lg:pt-24 lg:pb-8">
         <div className="mx-auto flex w-full max-w-7xl flex-1 items-center px-4 sm:px-6 lg:px-10">
           <div className="grid w-full grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-8">
             {/* LEFT COLUMN: Oversized Editorial Typography + Description + CTAs */}
