@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://onmimi-co-studio-wba6.vercel.app/sitemap.xml
