@@ -9,6 +9,7 @@ import FoundersTransitionSection from './components/FoundersTransitionSection';
 import AboutSection from './components/AboutSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import NotFound from './components/NotFound';
 
 export default function App() {
   const [notice, setNotice] = useState(null);
@@ -34,29 +35,38 @@ export default function App() {
     });
   };
 
+  const isNotFound =
+    typeof window !== 'undefined' &&
+    window.location.pathname !== '/' &&
+    window.location.pathname !== '/index.html';
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-[#F5EBD5] text-[#252820]">
-      <Navbar />
+        <Navbar />
 
-      <main>
-        <Hero onTalkClick={() => scrollToSection('contact')} />
-        <ServicesSection onExploreService={() => scrollToSection('work')} />
-        <WorkSection />
-        <CreativeLabSection />
-        <FoundersTransitionSection />
-        <AboutSection
-          onSocialPlaceholderClick={(founderName) =>
-            showNotice(
-              `${founderName} · Instagram`,
-              'Official Instagram handle will be linked once confirmed by the founders.'
-            )
-          }
-        />
-        <ContactSection />
-      </main>
+        {isNotFound ? (
+          <NotFound />
+        ) : (
+          <main>
+            <Hero onTalkClick={() => scrollToSection('contact')} />
+            <ServicesSection onExploreService={() => scrollToSection('work')} />
+            <WorkSection />
+            <CreativeLabSection />
+            <FoundersTransitionSection />
+            <AboutSection
+              onSocialPlaceholderClick={(founderName) =>
+                showNotice(
+                  `${founderName} · Instagram`,
+                  'Official Instagram handle will be linked once confirmed by the founders.'
+                )
+              }
+            />
+            <ContactSection />
+          </main>
+        )}
 
-      <Footer />
+        <Footer />
 
       {/* Lightweight Interactive Studio Cue for Pending Configurable Details */}
       <AnimatePresence>

@@ -5,7 +5,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!sitemap\\.xml|robots\\.txt|favicon\\.svg|assets/|images/).*)",
+      "source": "/((?!sitemap\\.xml|robots\\.txt|favicon\\.svg|og-image\\.png|apple-touch-icon\\.png|assets/|images/).*)",
       "destination": "/index.html"
     }
   ]
