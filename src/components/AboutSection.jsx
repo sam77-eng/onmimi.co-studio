@@ -120,9 +120,10 @@ export default function AboutSection({ onSocialPlaceholderClick }) {
             className="lg:col-span-5 lg:pb-1"
           >
             <p className="max-w-md text-base sm:text-lg leading-[1.65] text-[#252820]/80">
-              Onmimi Co Studio was founded by Bhukya Sam and Jurru Vamshi.
-              Different perspectives. Shared ambition. A belief that creativity
-              and technology can make extraordinary things happen.
+              Onmimi.Co is an independent international Creative Technology &amp;
+              Growth Studio founded by Bhukya Sam and Vamshi (Jurru Vamshi),
+              partnering with startups, founders, e-commerce brands, creators,
+              and growing businesses worldwide.
             </p>
           </motion.div>
         </div>

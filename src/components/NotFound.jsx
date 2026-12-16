@@ -1,5 +1,5 @@
 /**
- * Clean custom 404 page matching Onmimi Co Studio's warm cream & forest green identity.
+ * Clean custom 404 page matching Onmimi.Co's warm cream & forest green identity.
  */
 export default function NotFound() {
   return (
@@ -18,14 +18,14 @@ export default function NotFound() {
 
       <p className="mt-4 max-w-md text-base sm:text-lg leading-relaxed text-[#252820]/80">
         The page you are looking for does not exist or has moved. Return to
-        Onmimi Co Studio to explore our work and services.
+        Onmimi.Co to explore our work and services.
       </p>
 
       <a
         href="/"
         className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[#173E2D] px-7 py-3.5 text-sm font-semibold text-[#F5EBD5] shadow-[0_12px_26px_-10px_rgba(23,62,45,0.42)] transition-colors hover:bg-[#1E4F39]"
       >
-        <span>Back to Onmimi Co Studio</span>
+        <span>Back to Onmimi.Co</span>
       </a>
     </main>
   );

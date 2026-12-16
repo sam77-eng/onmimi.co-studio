@@ -134,7 +134,7 @@ export default function Hero({ onExploreClick, onTalkClick }) {
                 id="hero-heading"
                 className="w-full tracking-[-0.035em] text-[#252820]"
               >
-                <span className="sr-only">Onmimi Co Studio — </span>
+                <span className="sr-only">Onmimi.Co — </span>
                 <span className="block overflow-hidden pb-0.5">
                   <motion.span
                     initial={{ y: '100%', opacity: 0 }}

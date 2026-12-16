@@ -1,15 +1,16 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ServicesSection from './components/ServicesSection';
 import WorkSection from './components/WorkSection';
-import CreativeLabSection from './components/CreativeLabSection';
 import FoundersTransitionSection from './components/FoundersTransitionSection';
 import AboutSection from './components/AboutSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import NotFound from './components/NotFound';
+
+const CreativeLabSection = lazy(() => import('./components/CreativeLabSection'));
 
 export default function App() {
   const [notice, setNotice] = useState(null);
@@ -52,7 +53,9 @@ export default function App() {
             <Hero onTalkClick={() => scrollToSection('contact')} />
             <ServicesSection onExploreService={() => scrollToSection('work')} />
             <WorkSection />
-            <CreativeLabSection />
+            <Suspense fallback={null}>
+              <CreativeLabSection />
+            </Suspense>
             <FoundersTransitionSection />
             <AboutSection
               onSocialPlaceholderClick={(founderName) =>

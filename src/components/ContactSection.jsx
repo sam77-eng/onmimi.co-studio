@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { STUDIO_CONFIG } from '../config/studioConfig';
 
 const SERVICE_OPTIONS = [
+  'Performance Marketing (Google & Meta Ads)',
   'Web Design & Development',
   'Application Development',
   'UI/UX Design',
@@ -10,8 +11,17 @@ const SERVICE_OPTIONS = [
   'SEO & Digital Marketing',
   'Content Creation',
   'Photography & Shooting',
-  'Meta & Google Advertising',
   'Complete Digital Experience',
+  'Other',
+];
+
+const BUSINESS_TYPE_OPTIONS = [
+  'Startup / New Venture',
+  'Founder / Entrepreneur',
+  'E-commerce Brand',
+  'Small & Growing Business',
+  'Creator / Personal Brand',
+  'Company Seeking Digital Transformation',
   'Other',
 ];
 
@@ -23,12 +33,38 @@ const BUDGET_OPTIONS = [
   '$15,000+',
 ];
 
+const STUDIO_QA = [
+  {
+    q: 'What is Onmimi.Co?',
+    a: 'Onmimi.Co is an independent international creative technology and growth studio founded by Bhukya Sam and Vamshi. We combine branding, web and app development, UI/UX design, content production, SEO, and performance marketing.',
+  },
+  {
+    q: 'Does Onmimi.Co offer performance marketing and website development?',
+    a: 'Yes. We design and build websites, web apps, and landing pages, and run performance marketing across Google Ads and Meta Ads focused on qualified leads, enquiries, conversions, and campaign efficiency.',
+  },
+  {
+    q: 'What is the difference between SEO and performance marketing?',
+    a: 'SEO builds long-term organic search visibility through technical structure, content, and relevance. Performance marketing uses paid channels like Google Ads and Meta Ads with audience targeting, retargeting, conversion tracking, and budget optimization for measurable campaign objectives.',
+  },
+  {
+    q: 'Can Onmimi.Co work with international startups and growing brands?',
+    a: 'Yes. We collaborate remotely with startups, founders, e-commerce brands, creators, and businesses across different countries. Paid campaigns run using client advertising accounts and analytics tools.',
+  },
+  {
+    q: 'How do I start a project and how is campaign performance measured?',
+    a: 'Use the enquiry form above or email onmimi.costudio@gmail.com with your goals, target market, and timeline. For marketing engagements, we track enquiries, conversions, and campaign efficiency through client-owned analytics and ad platforms without making guaranteed ROAS or revenue promises.',
+  },
+];
+
 const INITIAL_FORM = {
   fullName: '',
   email: '',
   company: '',
+  businessType: '',
+  targetMarket: '',
   service: '',
   budget: '',
+  adBudget: '',
   message: '',
 };
 
@@ -172,12 +208,15 @@ export default function ContactSection() {
 
   const handleCopyBrief = async () => {
     const summary = [
-      `OnMimi.Co Project Inquiry`,
+      `Onmimi.Co Project Inquiry`,
       `Name: ${form.fullName}`,
       `Email: ${form.email}`,
       form.company ? `Company / Brand: ${form.company}` : null,
+      form.businessType ? `Business Type: ${form.businessType}` : null,
+      form.targetMarket ? `Target Market / Country: ${form.targetMarket}` : null,
       `Service: ${form.service}`,
-      form.budget ? `Budget: ${form.budget}` : null,
+      form.budget ? `Project Budget: ${form.budget}` : null,
+      form.adBudget ? `Approx. Ad Budget: ${form.adBudget}` : null,
       `Project Details:\n${form.message}`,
     ]
       .filter(Boolean)
@@ -270,8 +309,9 @@ export default function ContactSection() {
                 Have something in mind?
               </h3>
               <p className="mt-3 text-base sm:text-lg leading-[1.65] text-[#252820]/80">
-                Tell us what you&apos;re imagining. Let&apos;s explore what we
-                can create together.
+                Tell us what you&apos;re imagining. Whether you&apos;re a startup,
+                founder, or growing brand anywhere in the world, let&apos;s
+                explore what we can create together.
               </p>
             </div>
 
@@ -299,7 +339,7 @@ export default function ContactSection() {
                   href={STUDIO_CONFIG.social.studioInstagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Follow Onmini.Co on Instagram (opens in a new tab)"
+                  aria-label="Follow Onmimi.Co on Instagram (opens in a new tab)"
                   className="mt-1.5 inline-flex items-center gap-2.5 text-sm sm:text-base font-semibold text-[#173E2D] transition-colors hover:text-[#D98B5F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#173E2D]"
                 >
                   <svg
@@ -340,7 +380,10 @@ export default function ContactSection() {
                   Bhukya Sam &amp; Jurru Vamshi
                 </p>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#52574A]">
-                  Share your goals via the form or email us directly — we review every inquiry personally and reply with clear next steps.
+                  We work with startups, founders, e-commerce brands, creators,
+                  and businesses internationally. Share your goals, target
+                  market, and timeline — paid campaigns run using your own ad
+                  accounts and analytics tools.
                 </p>
               </div>
             </div>
@@ -467,7 +510,7 @@ export default function ContactSection() {
                 </div>
 
                 {/* Project Budget (optional) */}
-                <div className="sm:col-span-2">
+                <div>
                   <label
                     htmlFor="contact-budget"
                     className="block text-xs font-bold uppercase tracking-[0.12em] text-[#173E2D]"
@@ -489,6 +532,71 @@ export default function ContactSection() {
                       </option>
                     ))}
                   </select>
+                </div>
+
+                {/* Business / Project Type (optional) */}
+                <div>
+                  <label
+                    htmlFor="contact-businessType"
+                    className="block text-xs font-bold uppercase tracking-[0.12em] text-[#173E2D]"
+                  >
+                    Business Type{' '}
+                    <span className="font-normal text-[#52574A]">(optional)</span>
+                  </label>
+                  <select
+                    id="contact-businessType"
+                    name="businessType"
+                    value={form.businessType}
+                    onChange={handleChange}
+                    className="mt-2 w-full rounded-xl bg-[#F5EBD5]/70 px-4 py-3 text-sm text-[#252820] ring-1 ring-[#173E2D]/15 transition-colors focus:bg-[#FFFDF8] focus:outline-none focus:ring-2 focus:ring-[#173E2D]"
+                  >
+                    <option value="">Select business stage</option>
+                    {BUSINESS_TYPE_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Target Market / Country (optional) */}
+                <div>
+                  <label
+                    htmlFor="contact-targetMarket"
+                    className="block text-xs font-bold uppercase tracking-[0.12em] text-[#173E2D]"
+                  >
+                    Target Market / Country{' '}
+                    <span className="font-normal text-[#52574A]">(optional)</span>
+                  </label>
+                  <input
+                    id="contact-targetMarket"
+                    name="targetMarket"
+                    type="text"
+                    value={form.targetMarket}
+                    onChange={handleChange}
+                    placeholder="e.g. Global, US, UK, UAE, India"
+                    className="mt-2 w-full rounded-xl bg-[#F5EBD5]/70 px-4 py-3 text-sm text-[#252820] placeholder:text-[#52574A]/65 ring-1 ring-[#173E2D]/15 transition-colors focus:bg-[#FFFDF8] focus:outline-none focus:ring-2 focus:ring-[#173E2D]"
+                  />
+                </div>
+
+                {/* Approximate Ad Budget (optional) */}
+                <div>
+                  <label
+                    htmlFor="contact-adBudget"
+                    className="block text-xs font-bold uppercase tracking-[0.12em] text-[#173E2D]"
+                  >
+                    Approx. Monthly Ad Budget{' '}
+                    <span className="font-normal text-[#52574A]">(optional)</span>
+                  </label>
+                  <input
+                    id="contact-adBudget"
+                    name="adBudget"
+                    type="text"
+                    value={form.adBudget}
+                    onChange={handleChange}
+                    placeholder="If planning Google or Meta Ads"
+                    className="mt-2 w-full rounded-xl bg-[#F5EBD5]/70 px-4 py-3 text-sm text-[#252820] placeholder:text-[#52574A]/65 ring-1 ring-[#173E2D]/15 transition-colors focus:bg-[#FFFDF8] focus:outline-none focus:ring-2 focus:ring-[#173E2D]"
+                  />
                 </div>
 
                 {/* Tell Us About Your Project */}
@@ -579,6 +687,37 @@ export default function ContactSection() {
               </div>
             </form>
           </motion.div>
+        </div>
+
+        {/* Concise Visitor Q&A for International & Performance Marketing Clarity */}
+        <div className="mt-14 sm:mt-16 rounded-[1.75rem] bg-[#FAF4E6]/85 border border-[#173E2D]/12 p-6 sm:p-8 lg:p-10">
+          <p className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-[#D98B5F]">
+            STUDIO CLARITY
+          </p>
+          <h3 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-[#252820]">
+            Common questions before starting
+          </h3>
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {STUDIO_QA.map((item) => (
+              <details
+                key={item.q}
+                className="group rounded-2xl bg-[#F5EBD5]/70 p-4 sm:p-5 ring-1 ring-[#173E2D]/12"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm sm:text-[0.95rem] font-bold text-[#173E2D]">
+                  <span>{item.q}</span>
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-lg leading-none text-[#D98B5F] transition-transform duration-200 group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 text-xs sm:text-sm leading-[1.65] text-[#252820]/82">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>

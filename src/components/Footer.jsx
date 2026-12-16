@@ -62,7 +62,7 @@ export default function Footer() {
             >
               <img
                 src={wordmarkLogo}
-                alt="Onmimi Co Studio official OnMimi.Co logo"
+                alt="Onmimi.Co official logo"
                 width={932}
                 height={304}
                 loading="lazy"
@@ -78,8 +78,8 @@ export default function Footer() {
             </p>
 
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#F5EBD5]/72">
-              Onmimi Co Studio — an international Creative Technology &amp; Growth
-              Studio founded by Bhukya Sam and Jurru Vamshi.
+              Onmimi.Co — an international Creative Technology &amp; Growth Studio
+              founded by Bhukya Sam and Jurru Vamshi.
             </p>
           </div>
 
@@ -127,7 +127,7 @@ export default function Footer() {
                   href={STUDIO_CONFIG.social.studioInstagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Follow Onmimi Co Studio on Instagram (opens in a new tab)"
+                  aria-label="Follow Onmimi.Co on Instagram (opens in a new tab)"
                   className="inline-flex items-center gap-2 text-sm font-medium text-[#F5EBD5]/90 transition-colors hover:text-[#E9B95E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9B95E]"
                 >
                   <svg

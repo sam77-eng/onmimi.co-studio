@@ -1,5 +1,5 @@
 /**
- * Central configurable settings for OnMimi.Co / Onmini.Co business contact,
+ * Central configurable settings for Onmimi.Co business contact,
  * form submission endpoint, production URL, and verified social profiles.
  */
 export const STUDIO_CONFIG = {
@@ -11,7 +11,7 @@ export const STUDIO_CONFIG = {
   contactFormEndpoint: null,
   businessEmail: 'onmimi.costudio@gmail.com',
   social: {
-    studioInstagramUrl: 'https://www.instagram.com/onmini.co/',
-    studioInstagramHandle: '@onmini.co',
+    studioInstagramUrl: 'https://www.instagram.com/onmimi.co/',
+    studioInstagramHandle: '@onmimi.co',
   },
 };

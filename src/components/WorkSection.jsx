@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { PROJECT_CATEGORIES, PROJECTS_DATA } from '../data/projectsData';
 import { PORTFOLIO_ARTWORKS } from './illustrations/PortfolioArtworks';
-import ProjectDetailModal from './ProjectDetailModal';
+
+const ProjectDetailModal = lazy(() => import('./ProjectDetailModal'));
 
 const ASYMMETRIC_SPANS = [
   'lg:col-span-7',
@@ -237,10 +238,12 @@ export default function WorkSection() {
       </div>
 
       {/* Project Detail Modal */}
-      <ProjectDetailModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-      />
+      <Suspense fallback={null}>
+        <ProjectDetailModal
+          project={activeProject}
+          onClose={() => setActiveProject(null)}
+        />
+      </Suspense>
     </section>
   );
 }
